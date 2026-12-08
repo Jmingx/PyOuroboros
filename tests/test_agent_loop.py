@@ -4,16 +4,21 @@ import asyncio
 
 import pytest
 
-from pyouroboros.agent import Agent, AgentContext, AgentSettings
-from pyouroboros.core.approval import ApprovalService
-from pyouroboros.core.events import ApprovalRequested, EventBus, ModelDelta, RunFinished
-from pyouroboros.core.hooks import HookBus
-from pyouroboros.core.messages import user_message
+from pyouroboros.adapters.providers.fake import FakeProvider
+from pyouroboros.core.approval import ApprovalAction
+from pyouroboros.core.events import ApprovalRequested, ModelDelta, RunFinished
+from pyouroboros.core.message import user_message
+from pyouroboros.core.model import ModelConfig
 from pyouroboros.core.outcomes import OutcomeResolver
+from pyouroboros.core.run_types import RunStatus
 from pyouroboros.core.session import Session
-from pyouroboros.core.types import ApprovalAction, ModelConfig, RunStatus
 from pyouroboros.plugins import PluginManager, default_plugin_roots
-from pyouroboros.providers.fake import FakeProvider
+from pyouroboros.runtime.agent import Agent
+from pyouroboros.runtime.agent_context import AgentContext
+from pyouroboros.runtime.approval_service import ApprovalService
+from pyouroboros.runtime.event_bus import EventBus
+from pyouroboros.runtime.hook_bus import HookBus
+from pyouroboros.runtime.settings import AgentSettings
 from pyouroboros.tools import build_default_tool_manager
 
 

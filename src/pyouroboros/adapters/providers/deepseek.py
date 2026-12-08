@@ -11,14 +11,9 @@ from typing import Any
 import httpx
 
 from pyouroboros.core.ids import ToolCallId
-from pyouroboros.core.messages import Message, ToolCall, assistant_message
-from pyouroboros.core.types import (
-    ModelCall,
-    ModelResponse,
-    ModelStopReason,
-    Usage,
-)
-from pyouroboros.providers.base import DeltaHandler
+from pyouroboros.core.message import Message, ToolCall, assistant_message
+from pyouroboros.core.model import ModelCall, ModelResponse, ModelStopReason, Usage
+from pyouroboros.ports.model_provider import DeltaHandler
 
 _STOP_REASONS = {
     "stop": ModelStopReason.STOP,

@@ -1,68 +1,34 @@
-"""Approval mechanism: correlate a request with a decision.
+"""Approval value objects.
 
-Policy (whether approval is needed) belongs to a BeforeToolCall hook.
+The ApprovalService mechanism lives in runtime.approval_service.
 """
 
 from __future__ import annotations
 
-import asyncio
-from collections.abc import Callable
+from dataclasses import dataclass
+from enum import StrEnum
 
-from pyouroboros.core.events import ApprovalRequested, ApprovalResolved, EventBus
-from pyouroboros.core.ids import ApprovalId
-from pyouroboros.core.types import ApprovalAction, ApprovalDecision, ApprovalRequest
+from pyouroboros.core.ids import ApprovalId, RunId
+from pyouroboros.core.message import ToolCall
 
 
-class ApprovalService:
-    def __init__(self, timeout: float = 60.0) -> None:
-        self.timeout = timeout
-        self._pending: dict[str, asyncio.Future[ApprovalDecision]] = {}
+class ApprovalAction(StrEnum):
+    ALLOW = "allow"
+    DENY = "deny"
+    TIMEOUT = "timeout"
 
-    async def request(
-        self,
-        request: ApprovalRequest,
-        bus: EventBus,
-        announce: Callable[[], None] | None = None,
-    ) -> ApprovalDecision:
-        loop = asyncio.get_running_loop()
-        future: asyncio.Future[ApprovalDecision] = loop.create_future()
-        self._pending[request.id] = future
-        try:
-            await bus.emit(ApprovalRequested(run_id=request.run_id, request=request))
-            if announce is not None:
-                announce()
-            decision = await asyncio.wait_for(future, timeout=self.timeout)
-        except TimeoutError:
-            decision = ApprovalDecision(
-                request_id=request.id,
-                action=ApprovalAction.TIMEOUT,
-                reason="approval timed out",
-            )
-        finally:
-            self._pending.pop(request.id, None)
-        await bus.emit(ApprovalResolved(run_id=request.run_id, decision=decision))
-        return decision
 
-    def resolve(self, request_id: str, action: ApprovalAction, reason: str = "") -> bool:
-        future = self._pending.get(request_id)
-        if future is None or future.done():
-            return False
-        future.set_result(
-            ApprovalDecision(
-                request_id=ApprovalId(request_id),
-                action=action,
-                reason=reason,
-            )
-        )
-        return True
+@dataclass(frozen=True, slots=True)
+class ApprovalRequest:
+    id: ApprovalId
+    run_id: RunId
+    tool_call: ToolCall
+    reason: str
+    options: tuple[str, ...] = ("allow", "deny")
 
-    def cancel_all(self) -> None:
-        for request_id, future in tuple(self._pending.items()):
-            if not future.done():
-                future.set_result(
-                    ApprovalDecision(
-                        request_id=ApprovalId(request_id),
-                        action=ApprovalAction.DENY,
-                        reason="run cancelled",
-                    )
-                )
+
+@dataclass(frozen=True, slots=True)
+class ApprovalDecision:
+    request_id: ApprovalId
+    action: ApprovalAction
+    reason: str = ""

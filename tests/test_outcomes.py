@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-from pyouroboros.core.messages import assistant_message
+from pyouroboros.core.message import assistant_message
+from pyouroboros.core.model import ModelResponse, ModelStopReason
 from pyouroboros.core.outcomes import OutcomeKind, OutcomeResolver
-from pyouroboros.core.types import ModelResponse, ModelStopReason, RunStopReason
+from pyouroboros.core.run_types import RunStopReason
 
 
 def test_length_is_failed_not_final() -> None:

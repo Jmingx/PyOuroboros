@@ -15,26 +15,23 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ValidationError
 
-from pyouroboros.agent import (
-    AgentContext,
-    AgentSettings,
-    NoActiveRunError,
-    RunBusyError,
-)
-from pyouroboros.core.approval import ApprovalService
-from pyouroboros.core.events import EventBus
-from pyouroboros.core.hooks import HookBus
-from pyouroboros.core.messages import user_message
+from pyouroboros.adapters.providers.deepseek import DeepSeekProvider
+from pyouroboros.adapters.providers.fake import FakeProvider
+from pyouroboros.adapters.web.protocol import encode_event
+from pyouroboros.core.message import user_message
 from pyouroboros.core.outcomes import OutcomeResolver
 from pyouroboros.core.session import Session
 from pyouroboros.plugins import PluginManager, default_plugin_roots
-from pyouroboros.providers.base import ModelProvider
-from pyouroboros.providers.deepseek import DeepSeekProvider
-from pyouroboros.providers.fake import FakeProvider
-from pyouroboros.server.protocol import encode_event
+from pyouroboros.ports.model_provider import ModelProvider
+from pyouroboros.runtime.agent_context import AgentContext
+from pyouroboros.runtime.approval_service import ApprovalService
+from pyouroboros.runtime.errors import NoActiveRunError, RunBusyError
+from pyouroboros.runtime.event_bus import EventBus
+from pyouroboros.runtime.hook_bus import HookBus
+from pyouroboros.runtime.settings import AgentSettings
 from pyouroboros.tools import ToolManager, build_default_tool_manager
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 WEB_DIST = ROOT / "web" / "dist"
 
 
@@ -270,7 +267,7 @@ def main() -> None:
     import uvicorn
 
     uvicorn.run(
-        "pyouroboros.server.app:app",
+        "pyouroboros.adapters.web.app:app",
         host=os.getenv("PYOUROBOROS_HOST", "127.0.0.1"),
         port=int(os.getenv("PYOUROBOROS_PORT", "8000")),
         reload=False,

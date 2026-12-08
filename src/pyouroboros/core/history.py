@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from pyouroboros.core.messages import Message, system_message
+from pyouroboros.core.message import Message, system_message
 
 
 class HistoryIntegrityError(ValueError):

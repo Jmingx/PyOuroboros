@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from pyouroboros.core.messages import ToolCall, ToolResult
-from pyouroboros.core.types import ToolSchema, ToolSpec
+from pyouroboros.core.message import ToolCall, ToolResult
+from pyouroboros.core.tool import ToolSchema, ToolSpec
 from pyouroboros.tools.base import Tool, ToolContext
 from pyouroboros.tools.manager import ToolManager
 

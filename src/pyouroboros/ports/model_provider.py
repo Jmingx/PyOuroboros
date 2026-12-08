@@ -6,7 +6,7 @@ import asyncio
 from collections.abc import Awaitable, Callable
 from typing import Protocol
 
-from pyouroboros.core.types import ModelCall, ModelResponse
+from pyouroboros.core.model import ModelCall, ModelResponse
 
 DeltaHandler = Callable[[str], Awaitable[None]]
 

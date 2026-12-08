@@ -31,7 +31,7 @@ npm install
 npm run build
 cd ..
 
-uv run uvicorn pyouroboros.server.app:app --host 127.0.0.1 --port 8000
+uv run uvicorn pyouroboros.adapters.web.app:app --host 127.0.0.1 --port 8000
 ```
 
 打开 <http://127.0.0.1:8000>。

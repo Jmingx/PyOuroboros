@@ -1,21 +1,14 @@
-"""Minimal async event bus and typed event payloads."""
+"""Immutable event facts. EventBus lives in runtime.event_bus."""
 
 from __future__ import annotations
 
-import asyncio
-import inspect
-from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
+from pyouroboros.core.approval import ApprovalDecision, ApprovalRequest
 from pyouroboros.core.ids import RunId
-from pyouroboros.core.messages import Message, ToolCall, ToolResult
-from pyouroboros.core.types import (
-    ApprovalDecision,
-    ApprovalRequest,
-    ModelStopReason,
-    RunResult,
-    Usage,
-)
+from pyouroboros.core.message import Message, ToolCall, ToolResult
+from pyouroboros.core.model import ModelStopReason, Usage
+from pyouroboros.core.run_types import RunResult
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,30 +79,3 @@ Event = (
     | ApprovalResolved
     | RunFinished
 )
-
-Handler = Callable[[Event], Awaitable[None] | None]
-
-
-class EventBus:
-    """Session-scoped bus. Handler failures are logged, never break the loop."""
-
-    def __init__(self) -> None:
-        self._handlers: list[Handler] = []
-
-    def on_any(self, handler: Handler) -> Callable[[], None]:
-        self._handlers.append(handler)
-
-        def unsubscribe() -> None:
-            if handler in self._handlers:
-                self._handlers.remove(handler)
-
-        return unsubscribe
-
-    async def emit(self, event: Event) -> None:
-        for handler in tuple(self._handlers):
-            try:
-                result = handler(event)
-                if inspect.isawaitable(result):
-                    await result
-            except Exception:  # noqa: BLE001 - observer failures must be isolated
-                await asyncio.sleep(0)

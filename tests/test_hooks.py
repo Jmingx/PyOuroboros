@@ -2,17 +2,13 @@ from __future__ import annotations
 
 import pytest
 
-from pyouroboros.core.hooks import (
-    HookBus,
-    HookPhase,
-    ToolAction,
-    ToolCallRequest,
-)
+from pyouroboros.core.hooks import HookPhase, ToolAction, ToolCallRequest
 from pyouroboros.core.ids import ToolCallId
-from pyouroboros.core.messages import ToolCall
+from pyouroboros.core.message import ToolCall
 from pyouroboros.core.policy import PolicyEngine, PolicyMode
-from pyouroboros.core.types import ToolSchema, ToolSpec
+from pyouroboros.core.tool import ToolSchema, ToolSpec
 from pyouroboros.plugins.builtin.policy.guard import PolicyGuard
+from pyouroboros.runtime.hook_bus import HookBus
 
 
 def write_tool_spec() -> ToolSpec:

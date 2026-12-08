@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pyouroboros.core.ids import SessionId
-from pyouroboros.core.messages import Message
+from pyouroboros.core.message import Message
 
 
 @dataclass

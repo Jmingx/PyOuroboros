@@ -6,7 +6,7 @@ plugin set, subagent, or test without cross-contamination.
 
 from __future__ import annotations
 
-from pyouroboros.core.types import ToolSchema, ToolSpec
+from pyouroboros.core.tool import ToolSchema, ToolSpec
 from pyouroboros.tools.base import Tool
 
 

@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pyouroboros.core.ids import SessionId
-from pyouroboros.core.messages import ToolCall, ToolResult
-from pyouroboros.core.types import ToolSpec
+from pyouroboros.core.message import ToolCall, ToolResult
+from pyouroboros.core.tool import ToolSpec
 
 
 @dataclass(frozen=True, slots=True)

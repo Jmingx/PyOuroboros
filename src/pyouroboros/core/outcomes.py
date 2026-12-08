@@ -5,7 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
-from pyouroboros.core.types import ModelResponse, ModelStopReason, RunStopReason
+from pyouroboros.core.model import ModelResponse, ModelStopReason
+from pyouroboros.core.run_types import RunStopReason
 
 
 class OutcomeKind(StrEnum):

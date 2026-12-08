@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from pyouroboros.core.messages import user_message
-from pyouroboros.core.queues import MessageQueue
-from pyouroboros.core.types import QueueMode
+from pyouroboros.core.message import user_message
+from pyouroboros.core.queue import MessageQueue, QueueMode
 
 
 def test_queue_all_drains_and_clears() -> None:

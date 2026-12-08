@@ -1,20 +1,19 @@
-"""Small in-house message queues; no third-party queue dependency."""
+"""Small in-house message queue; no third-party queue dependency."""
 
 from __future__ import annotations
 
 from collections import deque
+from enum import StrEnum
 
-from pyouroboros.core.messages import Message
-from pyouroboros.core.types import QueueMode
+from pyouroboros.core.message import Message
+
+
+class QueueMode(StrEnum):
+    ALL = "all"
+    ONE_AT_A_TIME = "one-at-a-time"
 
 
 class MessageQueue:
-    """FIFO queue with explicit drain semantics.
-
-    - `all`: snapshot every message and clear the queue.
-    - `one-at-a-time`: pop only the oldest message.
-    """
-
     def __init__(self, mode: QueueMode = QueueMode.ONE_AT_A_TIME) -> None:
         self.mode = mode
         self._items: deque[Message] = deque()

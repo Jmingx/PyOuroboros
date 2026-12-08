@@ -6,14 +6,9 @@ import asyncio
 import uuid
 
 from pyouroboros.core.ids import ToolCallId
-from pyouroboros.core.messages import ToolCall, assistant_message
-from pyouroboros.core.types import (
-    ModelCall,
-    ModelResponse,
-    ModelStopReason,
-    Usage,
-)
-from pyouroboros.providers.base import DeltaHandler
+from pyouroboros.core.message import ToolCall, assistant_message
+from pyouroboros.core.model import ModelCall, ModelResponse, ModelStopReason, Usage
+from pyouroboros.ports.model_provider import DeltaHandler
 
 
 class FakeProvider:

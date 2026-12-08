@@ -6,9 +6,9 @@ import json
 import httpx
 import pytest
 
-from pyouroboros.core.messages import system_message, user_message
-from pyouroboros.core.types import ModelCall, ModelStopReason
-from pyouroboros.providers.deepseek import DeepSeekProvider
+from pyouroboros.adapters.providers.deepseek import DeepSeekProvider
+from pyouroboros.core.message import system_message, user_message
+from pyouroboros.core.model import ModelCall, ModelStopReason
 
 
 def sse(*chunks: dict[str, object]) -> bytes:

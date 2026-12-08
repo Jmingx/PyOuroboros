@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from pyouroboros.core.hooks import HookBus, HookPhase, ToolAction, ToolCallRequest
+from pyouroboros.core.hooks import HookPhase, ToolAction, ToolCallRequest
 from pyouroboros.core.ids import ToolCallId
-from pyouroboros.core.messages import ToolCall
-from pyouroboros.core.types import ToolSchema, ToolSpec
+from pyouroboros.core.message import ToolCall
+from pyouroboros.core.tool import ToolSchema, ToolSpec
 from pyouroboros.plugins import PluginManager, default_plugin_roots
+from pyouroboros.runtime.hook_bus import HookBus
 from pyouroboros.tools import build_default_tool_manager
 
 

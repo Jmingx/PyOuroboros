@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from pyouroboros.core.ids import RunId
-from pyouroboros.core.messages import user_message
-from pyouroboros.core.queues import MessageQueue
+from pyouroboros.core.message import user_message
+from pyouroboros.core.model import ModelConfig
+from pyouroboros.core.queue import MessageQueue, QueueMode
 from pyouroboros.core.run import Run
+from pyouroboros.core.run_types import AgentLoopConfig
 from pyouroboros.core.session import Session
-from pyouroboros.core.types import AgentLoopConfig, ModelConfig, QueueMode
 from pyouroboros.tools import build_default_tool_manager
 
 

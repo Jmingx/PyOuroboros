@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pyouroboros.core.budget import NoProgressGuard, RunBudget
 from pyouroboros.core.ids import ToolCallId
-from pyouroboros.core.messages import ToolCall, ToolResult
-from pyouroboros.core.types import RunStopReason
+from pyouroboros.core.message import ToolCall, ToolResult
+from pyouroboros.core.run_types import RunStopReason
 
 
 def test_turn_budget_is_safety_limit() -> None:

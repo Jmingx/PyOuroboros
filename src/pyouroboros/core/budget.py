@@ -10,8 +10,8 @@ import time
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-from pyouroboros.core.messages import ToolCall, ToolResult
-from pyouroboros.core.types import RunStopReason
+from pyouroboros.core.message import ToolCall, ToolResult
+from pyouroboros.core.run_types import RunStopReason
 
 
 @dataclass

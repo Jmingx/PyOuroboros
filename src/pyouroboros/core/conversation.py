@@ -10,10 +10,9 @@ from collections.abc import Sequence
 from typing import Protocol
 
 from pyouroboros.core.history import build_initial_messages, validate_history
-from pyouroboros.core.messages import Message, ToolResult, tool_message
-from pyouroboros.core.queues import MessageQueue
+from pyouroboros.core.message import Message, ToolResult, tool_message
+from pyouroboros.core.queue import MessageQueue, QueueMode
 from pyouroboros.core.session import Session
-from pyouroboros.core.types import QueueMode
 
 
 class MessageSource(Protocol):

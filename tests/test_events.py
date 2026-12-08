@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from pyouroboros.adapters.web.protocol import encode_event
 from pyouroboros.core.events import RunFinished
 from pyouroboros.core.ids import RunId
-from pyouroboros.core.messages import assistant_message
-from pyouroboros.core.types import RunResult, RunStatus, RunStopReason, Usage
-from pyouroboros.server.protocol import encode_event
+from pyouroboros.core.message import assistant_message
+from pyouroboros.core.model import Usage
+from pyouroboros.core.run_types import RunResult, RunStatus, RunStopReason
 
 
 def test_run_finished_payload() -> None:

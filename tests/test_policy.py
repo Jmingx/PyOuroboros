@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from pyouroboros.core.hooks import ToolAction, ToolCallRequest
 from pyouroboros.core.ids import ToolCallId
-from pyouroboros.core.messages import ToolCall
+from pyouroboros.core.message import ToolCall
 from pyouroboros.core.policy import (
     PolicyAction,
     PolicyEngine,
     PolicyMode,
     PolicyRule,
 )
-from pyouroboros.core.types import ToolSchema, ToolSpec
+from pyouroboros.core.tool import ToolSchema, ToolSpec
 
 
 def spec(

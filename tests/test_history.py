@@ -4,7 +4,7 @@ import pytest
 
 from pyouroboros.core.history import HistoryIntegrityError, build_initial_messages
 from pyouroboros.core.ids import ToolCallId
-from pyouroboros.core.messages import (
+from pyouroboros.core.message import (
     ToolCall,
     ToolResult,
     assistant_message,

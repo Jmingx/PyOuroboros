@@ -11,7 +11,8 @@ from typing import Any
 
 import yaml
 
-from pyouroboros.core.hooks import HookBus, HookHandler, HookPhase
+from pyouroboros.core.hooks import HookHandler, HookPhase
+from pyouroboros.runtime.hook_bus import HookBus
 from pyouroboros.tools.base import Tool
 from pyouroboros.tools.manager import ToolManager
 

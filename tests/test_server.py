@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-from pyouroboros.server.app import create_app
+from pyouroboros.adapters.web.app import create_app
 
 
 def test_health() -> None:
